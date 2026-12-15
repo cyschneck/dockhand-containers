@@ -2,38 +2,28 @@
   "version": "2",
   "templates": [
     {
-      "type": 1,
+      "type": 3,
       "title": "Python Container",
       "description": "Lightweight Python 3 container for running scripts",
       "logo": "https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/community/logos/python-logo-only.png",
-      "image": "python:3.12-slim",
       "categories": ["Development", "Python"],
       "platform": "linux",
-      "restart_policy": "unless-stopped",
-      "working_dir": "/app",
-      "ports": [
-        "8000:8000/tcp"
-      ],
-      "volumes": [
-        {
-          "container": "/app",
-          "bind": "/opt/python-app"
-        }
-      ],
+      "repository": {
+        "url": "https://github.com",
+        "stackfile": "docker-compose.yml"
+      },
       "env": [
         {
           "name": "PYTHONUNBUFFERED",
           "label": "Unbuffered Output",
-          "default": "1",
-          "description": "Force stdout and stderr streams to be unbuffered"
+          "default": "1"
         },
         {
           "name": "APP_ENV",
           "label": "Environment",
           "default": "production"
         }
-      ],
-      "command": "python -m http.server 8000"
+      ]
     }
   ]
 }
