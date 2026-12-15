@@ -10,7 +10,7 @@
       "platform": "linux",
       "repository": {
         "url": "https://github.com",
-        "stackfile": "docker-compose.yml"
+        "stackfile": "docker-compose-python.yml"
       },
       "env": [
         {
