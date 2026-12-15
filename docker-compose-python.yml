@@ -1,6 +1,13 @@
 services:
-  python-app:
-    image: python:3.12-slim
+  python-dev:
+    build:
+      context: .
+      # add in vim by default
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+            vim \
+            && rm -rf /var/lib/apt/lists/*
     working_dir: /app
     command: sleep infinity
     restart: unless-stopped
