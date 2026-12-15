@@ -1,0 +1,14 @@
+services:
+  python-app:
+    image: python:3.12-slim
+    container_name: python-container
+    restart: unless-stopped
+    working_dir: /app
+    command: python -m http.server 8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - /opt/python-app:/app
+    environment:
+      PYTHONUNBUFFERED: "${PYTHONUNBUFFERED:-1}"
+      APP_ENV: "${APP_ENV:-production}"
