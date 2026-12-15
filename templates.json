@@ -1,1 +1,38 @@
-
+{
+  "version": "2",
+  "templates": [
+    {
+      "type": 1,
+      "title": "Python App",
+      "description": "Lightweight Python 3 container for running scripts, APIs, or background workers.",
+      "logo": "https://githubusercontent.com",
+      "image": "python:3.12-slim",
+      "categories": ["Development", "Python"],
+      "platform": "linux",
+      "restart_policy": "unless-stopped",
+      "ports": [
+        "8000:8000/tcp"
+      ],
+      "volumes": [
+        {
+          "container": "/app",
+          "bind": "/opt/python-app"
+        }
+      ],
+      "env": [
+        {
+          "name": "PYTHONUNBUFFERED",
+          "label": "Unbuffered Output",
+          "default": "1",
+          "description": "Force stdout and stderr streams to be unbuffered"
+        },
+        {
+          "name": "APP_ENV",
+          "label": "Environment",
+          "default": "production"
+        }
+      ],
+      "command": "python -m http.server 8000"
+    }
+  ]
+}
