@@ -1,5 +1,6 @@
 services:
   python-dev:
+    container_name: python-dev
     build:
       context: .
       # add in vim by default
