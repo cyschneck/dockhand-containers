@@ -14,7 +14,7 @@ services:
     ports:
       - "8000:8000/tcp"
     volumes:
-      - /opt/python-app:/app
+      - /data:/app/data
     environment:
       - PYTHONUNBUFFERED=1
       - APP_ENV=production
